@@ -1,1 +1,14 @@
-
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/download.js": {
+      "maxDuration": 300,
+      "includeFiles": "node_modules/ffmpeg-static/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/mp3", "destination": "/api/mp3" },
+    { "source": "/mp4", "destination": "/api/mp4" },
+    { "source": "/download", "destination": "/api/download" }
+  ]
+}
